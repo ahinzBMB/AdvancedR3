@@ -8,3 +8,5 @@ BugReports: https://github.com/ahinzBMB/AdvancedR3/issues
 Imports: 
     fs,
     here
+Suggests: 
+    usethis
