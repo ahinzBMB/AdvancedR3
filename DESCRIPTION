@@ -10,7 +10,8 @@ Imports:
     fs,
     here,
     tarchetypes,
-    targets
+    targets,
+    tidyselect
 Suggests: 
     styler,
     usethis
