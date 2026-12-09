@@ -8,7 +8,9 @@ BugReports: https://github.com/ahinzBMB/AdvancedR3/issues
 Imports: 
     dplyr,
     fs,
+    ggplot2,
     here,
+    knitr,
     tarchetypes,
     targets,
     tidyselect

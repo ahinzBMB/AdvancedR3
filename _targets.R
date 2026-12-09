@@ -13,7 +13,7 @@ tar_option_set(
   # format = "qs", # Optionally set the default storage format. qs is fast.
   #
   # Pipelines that take a long time to run may benefit from
-  # optional distributed computing. To use this capability
+  # optional distributed computing. 1To use this capability
   # in tar_make(), supply a {crew} controller
   # as discussed at https://books.ropensci.org/targets/crew.html.
   # Choose a controller that suits your needs. For example, the following
@@ -61,5 +61,13 @@ list(
   tar_quarto(
     name = report,
     path = "docs/report.qmd"
+  ),
+  tar_target(
+    name = table_descriptive_stats,
+    command = create_table_descriptive_stats(cv_risk)
+  ),
+  tar_target(
+    name = plot_counts,
+    command = create_plot_counts(cv_risk)
   )
 )
