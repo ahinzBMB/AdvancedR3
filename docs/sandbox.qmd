@@ -63,8 +63,8 @@ create_plot_counts(targets::tar_read(cv_risk))
 
 ```{r}
 model <- outcome_death ~ score2_10y
-#str(model)
-#all.vars(model)
+# str(model)
+# all.vars(model)
 
 data <- cv_risk
 subsetted_data <- data |>
@@ -79,14 +79,44 @@ transformed_data <- subsetted_data |>
 ```{r}
 fitted_model <- glm(
   formula = model,
-  data= transformed_data,
-  family = binomial(link=logit)
+  data = transformed_data,
+  family = binomial(link = logit)
 )
 
 fitted_model |>
-  broom::tidy(exponentiate=TRUE) |>
+  broom::tidy(exponentiate = TRUE) |>
   mutate(
     model = deparse(model, width.cutoff = 200), .before = everything()
   )
 ```
 
+```{r}
+#' Fitted model
+#'
+#' @param data
+#' @param model
+#'
+#' @returns Fitted data
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(dplyr::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit)
+  )
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+    )
+}
+
+fit_model(targets::tar_read(cv_risk), outcome_death ~ score2_10y)
+```
