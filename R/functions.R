@@ -100,3 +100,28 @@ round_numeric_columns <- function(data, digits) {
       dplyr::across(dplyr::where(is.numeric)))
   \(x) round(x, digits = digits)
 }
+
+#' Plot of model results
+#'
+#' @param model_results
+#'
+#' @returns A plot object
+create_plot_model_results <- function(model_results) {
+  model_results |>
+    dplyr::filter(stringr::str_detect(term, predictor)) |>
+    dplyr::mutate(model = dplyr::case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted", .default = "Unadjusted"
+    )) |>
+    ggplot2::ggplot(ggplot2::aes(
+      y = predictor,
+      x = estimate,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error,
+      color = model
+    )) +
+    ggplot2::geom_pointrange(position = ggplot2::position_dodge(width = 0.2)) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = ggplot2::vars(outcome)) +
+    ggplot2::theme_minimal() +
+    ggplot2::scale_colour_viridis_d()
+}

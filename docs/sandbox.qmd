@@ -221,11 +221,11 @@ tar_read(model_results) |>
 ```
 
 ```{r}
-#' Title
+#' Plot of model results
 #'
 #' @param model_results 
 #'
-#' @returns
+#' @returns A plot object
 create_plot_model_results <- function(model_results) {
   model_results |>
       dplyr::filter(stringr::str_detect(term, predictor)) |> 

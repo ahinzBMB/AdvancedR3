@@ -46,3 +46,12 @@ tar_read(model_results) |>
   dplyr::select(-term,-statistic, -p.value)
 ```
 
+## Results: Model plot
+
+```{r}
+#| label: fig-plot-model-results
+#| fig-cap: "Plot model reults"
+
+tar_read(plot_model_results)
+```
+
