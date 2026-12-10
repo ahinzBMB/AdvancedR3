@@ -43,7 +43,7 @@ tar_read(plot_counts)
 
 tar_read(model_results) |>
   dplyr::filter(stringr::str_detect(predictor, term)) |>
-  dplyr::select(-term,-statistic, -p.value)
+  dplyr::select(-term, -statistic, -p.value)
 ```
 
 ## Results: Model plot
@@ -54,4 +54,3 @@ tar_read(model_results) |>
 
 tar_read(plot_model_results)
 ```
-

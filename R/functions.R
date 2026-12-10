@@ -97,7 +97,8 @@ fit_all_models <- function(data) {
 round_numeric_columns <- function(data, digits) {
   data |>
     dplyr::mutate(
-      dplyr::across(dplyr::where(is.numeric)))
+      dplyr::across(dplyr::where(is.numeric))
+    )
   \(x) round(x, digits = digits)
 }
 
@@ -110,7 +111,8 @@ create_plot_model_results <- function(model_results) {
   model_results |>
     dplyr::filter(stringr::str_detect(term, predictor)) |>
     dplyr::mutate(model = dplyr::case_when(
-      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted", .default = "Unadjusted"
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+      .default = "Unadjusted"
     )) |>
     ggplot2::ggplot(ggplot2::aes(
       y = predictor,
